@@ -37,6 +37,13 @@ vim.lsp.config('ruff', {
 -- disableOrganizeImports: conform runs ruff_organize_imports (see conform.lua),
 -- so basedpyright's provider would only compete with it on <leader>li.
 vim.lsp.config('basedpyright', {
+    -- Prefer the repo's .venv copy (same version CI runs); else Mason's.
+    cmd = function(dispatchers, config)
+        local repo_bin = config.root_dir and vim.fs.joinpath(config.root_dir, '.venv/bin/basedpyright-langserver')
+        local bin = repo_bin and vim.uv.fs_stat(repo_bin) and repo_bin or 'basedpyright-langserver'
+        return vim.lsp.rpc.start({ bin, '--stdio' }, dispatchers,
+            { cwd = config.cmd_cwd, env = config.cmd_env, detached = config.detached })
+    end,
     settings = {
         basedpyright = {
             analysis = { typeCheckingMode = 'standard' },
