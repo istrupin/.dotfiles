@@ -14,8 +14,6 @@ return {
     },
     indent = { enabled = true},
     input = { enabled = true},
-    -- Only for `vim.ui.select` (ui_select defaults to true); telescope still
-    -- owns the finder keymaps.
     picker = { enabled = true },
     gitbrowse = {enabled = true},
     git = {enabled = true},
@@ -64,6 +62,14 @@ return {
     }
   },
   keys = {
+    { "<leader>pf", function() Snacks.picker.files({ hidden = true }) end, desc = "Find Files (hidden)" },
+    { "<leader>p.", function() Snacks.picker.files() end, desc = "Find Files" },
+    { "<leader>pc", function() Snacks.picker.commands() end, desc = "Commands" },
+    { "<C-p>",      function() Snacks.picker.git_files() end, desc = "Git Files" },
+    { "<leader>pg", function() Snacks.picker.grep({ search = vim.fn.input("Grep > "), regex = false, live = false }) end, desc = "Grep String" },
+    { "<leader>ps", function() Snacks.picker.grep({ search = vim.fn.expand("<cword>"), regex = false, live = false }) end, desc = "Grep Word Under Cursor" },
+    { "<leader>pl", function() Snacks.picker.grep() end, desc = "Live Grep" },
+    { "<leader>ph", function() Snacks.picker.help() end, desc = "Help Tags" },
     { "<leader>.",  function() Snacks.scratch() end, desc = "Toggle Scratch Buffer" },
     { "<leader>S",  function() Snacks.scratch.select() end, desc = "Select Scratch Buffer" },
     { "<leader>n",  function() Snacks.notifier.show_history() end, desc = "Notification History" },

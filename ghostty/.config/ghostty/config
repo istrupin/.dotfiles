@@ -1,6 +1,8 @@
 theme = Rose Pine
 background-blur-radius = 20
 mouse-hide-while-typing = true
+# left Option sends Alt/Meta (for <M-…> keys in nvim); right Option still types special chars
+macos-option-as-alt = left
 window-decoration = true
 keybind = global:ctrl+grave_accent=toggle_quick_terminal
 background-opacity = 0.8
