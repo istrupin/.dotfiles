@@ -37,7 +37,7 @@ vim.lsp.config('ruff', {
 -- disableOrganizeImports: conform runs ruff_organize_imports (see conform.lua),
 -- so basedpyright's provider would only compete with it on <leader>li.
 vim.lsp.config('basedpyright', {
-    -- Prefer the repo's .venv copy (same version CI runs); else Mason's.
+    -- Prefer the repo's .venv copy (same version CI runs); else `uv tool install`'s.
     cmd = function(dispatchers, config)
         local repo_bin = config.root_dir and vim.fs.joinpath(config.root_dir, '.venv/bin/basedpyright-langserver')
         local bin = repo_bin and vim.uv.fs_stat(repo_bin) and repo_bin or 'basedpyright-langserver'
@@ -95,11 +95,14 @@ vim.api.nvim_create_autocmd('LspAttach', {
 require('mason').setup({})
 require('mason-lspconfig').setup({
     ensure_installed = {
-        'eslint', 'oxlint', 'lua_ls', 'basedpyright', 'ruff',
+        'eslint', 'oxlint', 'lua_ls',
         'terraformls', 'clojure_lsp', 'ts_ls', 'marksman',
     },
     automatic_enable = true,
 })
+-- Python tools come from `uv tool install basedpyright ruff` (Mason's pypi
+-- installs need a system python3), so enable them by hand.
+vim.lsp.enable({ 'basedpyright', 'ruff' })
 
 -- nvim-cmp
 local luasnip = require('luasnip')

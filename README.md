@@ -23,7 +23,11 @@ Personal macOS config, managed with GNU stow.
 
 ```bash
 # Core shell / editor / terminal workflow
-brew install stow zsh neovim tmux yazi lazygit k9s starship zoxide fzf eza bat ripgrep fd mise git git-delta stylua tree-sitter-cli
+brew install stow zsh neovim tmux yazi lazygit k9s starship zoxide fzf eza bat ripgrep fd mise uv git git-delta stylua tree-sitter-cli
+
+# Python LSP/formatter for nvim — uv brings its own python, none needed on PATH
+uv tool install basedpyright
+uv tool install ruff
 
 # Terminal + nerd fonts
 brew install --cask ghostty font-meslo-lg-nerd-font font-symbols-only-nerd-font
